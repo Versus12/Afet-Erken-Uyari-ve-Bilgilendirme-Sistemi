@@ -41,3 +41,19 @@ body { background: #f5f7fa; }
 /* Hafta 11: toplanma alanı haritası */
 .harita-kutusu { height: 560px; border-radius: .75rem; border: 1px solid #dee2e6; }
 @media (max-width: 991px) { .harita-kutusu { height: 420px; } }
+
+/* Hafta 12: yönetim panosu (kütüphanesiz CSS grafikler; her çubukta sayı yazılı) */
+.gosterge-deger { font-size: 1.9rem; font-weight: 700; color: var(--koyu-renk); line-height: 1.1; }
+.gosterge-ad { font-weight: 600; }
+.gosterge-alt { font-size: .8rem; color: #6c757d; }
+.cubuk-grafik li { display: grid; grid-template-columns: minmax(70px, 38%) 1fr 2.5rem; align-items: center; gap: .5rem; margin-bottom: .35rem; font-size: .875rem; }
+.cubuk-etiket { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cubuk-zemin { background: #eef1f4; border-radius: .25rem; height: .9rem; overflow: hidden; }
+.cubuk { display: block; height: 100%; background: var(--ana-renk); border-radius: .25rem; }
+.cubuk-sayi { text-align: right; font-weight: 600; }
+.sutun-grafik { display: flex; align-items: stretch; gap: 2px; height: 210px; overflow-x: auto; }
+.sutun-kutu { flex: 1 0 18px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 18px; }
+.sutun-alan { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.sutun { width: 70%; background: var(--koyu-renk); border-radius: .2rem .2rem 0 0; min-height: 1px; }
+.sutun-sayi { font-size: .7rem; font-weight: 600; height: 1rem; }
+.sutun-etiket { font-size: .62rem; color: #6c757d; writing-mode: vertical-rl; transform: rotate(180deg); height: 3.2rem; margin-top: .2rem; }

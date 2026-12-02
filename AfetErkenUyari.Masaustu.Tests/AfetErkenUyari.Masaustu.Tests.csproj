@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Hafta 13 · Masaüstü (Windows Forms, .NET Framework 4.7.2) iş katmanının birim testleri.
+       Veritabanı gerektirmez. Visual Studio "Test Gezgini" ile ya da MSBuild + dotnet test ile çalışır. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\afet erken uyarı ve bilgilendirme sistemi\afet erken uyarı ve bilgilendirme sistemi.csproj" />
+  </ItemGroup>
+
+</Project>

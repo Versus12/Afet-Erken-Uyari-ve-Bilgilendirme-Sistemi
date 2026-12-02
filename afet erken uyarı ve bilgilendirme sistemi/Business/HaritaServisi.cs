@@ -33,7 +33,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi.Business
         private static HttpClient OlusturHttp()
         {
             HttpClient h = GuvenliHttp.Olustur(TimeSpan.FromSeconds(10));
-            h.DefaultRequestHeaders.UserAgent.ParseAdd("AfetErkenUyari-P14/0.9 (ogrenci projesi)");
+            h.DefaultRequestHeaders.UserAgent.ParseAdd("AfetErkenUyari-P14/1.0 (ogrenci projesi)");
             h.DefaultRequestHeaders.AcceptLanguage.ParseAdd("tr");
             return h;
         }

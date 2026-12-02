@@ -1,4 +1,4 @@
-# Sözlü Sınav Hazırlık Notları (Hafta 3 – 8)
+# Sözlü Sınav Hazırlık Notları (Hafta 3 – 15)
 
 Bunlar **ezber cevap değil**, kendi kodunuza bakarak anlatabilmeniz için yol gösterici notlardır.
 
@@ -65,3 +65,27 @@ Bunlar **ezber cevap değil**, kendi kodunuza bakarak anlatabilmeniz için yol g
 4. **Hangi iş kuralını neden koydun?** Koordinat zorunlu (haritasız alan en yakın hesabına giremez); alan bölge merkezine en fazla 50 km (enlem/boylamın ters yazılması ya da yanlış bölge seçimi gibi hataları yakalar — testte Bingöl'e Elazığ koordinatı girilince 113 km diye reddetti); en yakın alan 10 km'den uzaksa uyarı; koordinatsız eski kayıtlar sayılarak bildirilir.
 5. **Diğer modüllerle nasıl entegre ettin?** Abonelik modülü (varsayılan konum abone olunan ilk bölge; "yalnızca aboneliklerim" filtresi), Hafta 9 harita API'si (adres → koordinat, ayrıca alan kaydında "Adresten konum bul"), bölge modülü (merkez koordinatı ve 50 km kuralı), hazırlık rehberi ve uyarı mesajlarındaki "toplanma alanınıza gidin" yönlendirmesi.
 - **Harita nasıl çiziliyor?** Leaflet (açık kaynak harita kütüphanesi) + OpenStreetMap karoları. Masaüstünde Edge tabanlı WebView2 bileşeni bir HTML sayfası gösteriyor; sayfa sanal bir adresten (`https://afet-uyari.harita/`) açılıyor çünkü OpenStreetMap geçerli bir kaynak adresi istiyor. Web'de Leaflet, bütünlük (SRI) kontrolüyle yükleniyor.
+
+## Hafta 12 (Yönetim Panosu ve İstatistik)
+1. **Erişimi nasıl ölçtün?** Uyarı başına: hedef bölgelerde aktif aboneliği olan, hesabı aktif ve uyarı seviyesi kendi "en düşük seviye" tercihine eşit/üstünde olan **tekil** kişi (`COUNT(DISTINCT KullaniciId)`). Bu, panelde uyarıyı gösteren kuralın aynısı → `IstatistikRepository.UyariErisimleri`. E-posta erişimi ise `Bildirimler` tablosundaki gerçek kayıt.
+2. **Panoyu hangi veri besliyor?** `Kullanicilar`, `Abonelikler`, `Uyarilar`, `UyariBolgeleri`, `Bildirimler`, `ToplanmaAlanlari`, `YapayZekaKayitlari` → 3 toplulaştırma sorgusu → `IstatistikManager.Hesapla`.
+3. **Hangi metrikleri neden seçtin?** Sistemin amacı "zamanında bilgi" → en önemli metrik *ulaşılan kişi*; *filtrelenen kişi* yanlış seviye seçimini gösterir; abone oranı benimsemeyi, e-posta başarı oranı kanal sağlığını, bölge tablosu abonesiz / toplanma alanı olmayan bölgeleri gösterir.
+4. **Görseli hangi veriden ürettin?** Uyarı listesi C#'ta `GroupBy` ile seviye/tür/gün(ay) bazında sayılır (`IstatistikHesap`); bölge grafiği `BolgeIstatistigi.AktifAbone`'dan.
+5. **Yanlış/eksik veri sonucu nasıl etkiler?** Payda 0 ise yüzde "—" (yoksa %0 "hepsi başarısız" gibi okunur); boş günler 0 olarak gösterilir (yoksa grafik boşluğu gizler); erişim bugünkü aboneliğe bakar (geçmiş değişebilir) — panoda "Veri notları" bunları yazar.
+
+## Hafta 13 (Test ve Hata Ayıklama)
+1. **Birim vs entegrasyon:** Birim test tek bir sınıfı veritabanısız dener (`IstatistikHesap.Yuzde`); entegrasyon testi katmanları gerçek SQL Server ile birlikte dener (`SeviyeTercihi_UyariErisiminiVePanoyuDogruEtkiler`); uçtan uca test tarayıcı gibi HTTP isteği atar (`YoneticiPanoyuGorurVeCsvIndirir`).
+2. **Hangi senaryolar, neden?** Yetki, uyarının doğru kişiye ulaşması, metriklerin doğruluğu, dış servis / AI çıktısının denetimi — yanlış çalışırsa zarar verenler (Test-Raporu §3).
+3. **Edge case örneği:** `Yuzde(0, 0)` → `null`; "son 7 gün" başlangıcı günün 00:00'ı; CSV'de `=1+1` → `'=1+1`.
+4. **Bir hatayı nasıl ayıkladın?** Masaüstü panoda satır renkleri: yeniden üret → veri mi arayüz mü → kod incele → hipotez (gizli ızgara satırları yeniden oluşturuyor) → `RowPrePaint` → yeniden test (Test-Raporu §4).
+5. **Neden %100 kapsam değil?** Form düğmeleri, hazır kütüphaneler, get/set için test bakım yükü getirir ama hata yakalamaz; riskli kurallara odaklanıldı.
+
+## Hafta 14 (Dokümantasyon ve Dağıtım)
+1. **README'de hangi bölümler olmalı?** Ne işe yarar, gereksinimler, kurulum adımları, yapılandırma/ortam değişkenleri, kullanım, testler, belgeler, sürüm geçmişi.
+2. **Ortam değişkenleri neden?** Anahtar koda/depoya girmez; her makine kendi değerini kullanır; değiştirmek için yeniden derleme gerekmez.
+3. **Projeni başka biri nasıl çalıştırır?** README §Kurulum: SQL scriptleri → bağlantı cümlesi → F5 / `dotnet run`. Temiz klasör ve yeni veritabanıyla denendi.
+4. **Hangi kullanılabilirlik iyileştirmesi?** Klavye kısayolları (Alt+harf, F5, Esc), `aria-current`, renk + metin birlikte, grafiklerde sayı etiketi, boş durum mesajları.
+5. **Dağıtımda olası sorun:** SQL Server adı/yetkisi, WebView2 Runtime eksik, açık sunucu varken publish kilidi, `setx` sonrası pencereyi yeniden açmamak.
+
+## Hafta 15 (Final)
+Bkz. [Final-Demo-ve-Sunum.md](Final-Demo-ve-Sunum.md) §D: uçtan uca anlatım, mimari artı/eksi, AI'nın yeri, ölçeklendirme, yeniden yapsam.

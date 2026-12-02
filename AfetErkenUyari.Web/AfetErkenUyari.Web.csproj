@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Hafta 15: final sürüm. Alt bilgideki sürüm buradan okunur. -->
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,6 +13,11 @@
     <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
     <!-- Hafta 10: resmî Anthropic (Claude) C# SDK -->
     <PackageReference Include="Anthropic" Version="13.8.0" />
+  </ItemGroup>
+
+  <!-- Hafta 13: test projesi iç (internal) yardımcıları da test edebilsin (ör. Dogrula) -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AfetErkenUyari.Tests" />
   </ItemGroup>
 
 </Project>

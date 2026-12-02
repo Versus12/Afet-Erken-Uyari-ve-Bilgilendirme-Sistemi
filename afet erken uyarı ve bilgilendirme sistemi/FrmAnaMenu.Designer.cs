@@ -25,6 +25,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.lblUygulamaAdi = new System.Windows.Forms.Label();
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.btnUyariYayini = new System.Windows.Forms.Button();
+            this.btnYonetimPanosu = new System.Windows.Forms.Button();
             this.btnBolgeYonetimi = new System.Windows.Forms.Button();
             this.lblYonetim = new System.Windows.Forms.Label();
             this.btnToplanmaAlanlari = new System.Windows.Forms.Button();
@@ -109,6 +110,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             // pnlMenu
             //
             this.pnlMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(44)))), ((int)(((byte)(62)))), ((int)(((byte)(80)))));
+            this.pnlMenu.Controls.Add(this.btnYonetimPanosu);
             this.pnlMenu.Controls.Add(this.btnUyariYayini);
             this.pnlMenu.Controls.Add(this.btnBolgeYonetimi);
             this.pnlMenu.Controls.Add(this.lblYonetim);
@@ -140,7 +142,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.btnAboneliklerim.Name = "btnAboneliklerim";
             this.btnAboneliklerim.Size = new System.Drawing.Size(200, 40);
             this.btnAboneliklerim.TabIndex = 1;
-            this.btnAboneliklerim.Text = "  Bölge Aboneliklerim";
+            this.btnAboneliklerim.Text = "  &Bölge Aboneliklerim";
             this.btnAboneliklerim.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnAboneliklerim.UseVisualStyleBackColor = true;
             this.btnAboneliklerim.Click += new System.EventHandler(this.btnAboneliklerim_Click);
@@ -154,7 +156,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.btnHazirlikRehberi.Name = "btnHazirlikRehberi";
             this.btnHazirlikRehberi.Size = new System.Drawing.Size(200, 40);
             this.btnHazirlikRehberi.TabIndex = 2;
-            this.btnHazirlikRehberi.Text = "  Hazırlık Rehberi";
+            this.btnHazirlikRehberi.Text = "  &Hazırlık Rehberi";
             this.btnHazirlikRehberi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnHazirlikRehberi.UseVisualStyleBackColor = true;
             this.btnHazirlikRehberi.Click += new System.EventHandler(this.btnHazirlikRehberi_Click);
@@ -168,7 +170,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.btnToplanmaAlanlari.Name = "btnToplanmaAlanlari";
             this.btnToplanmaAlanlari.Size = new System.Drawing.Size(200, 40);
             this.btnToplanmaAlanlari.TabIndex = 3;
-            this.btnToplanmaAlanlari.Text = "  Toplanma Alanları";
+            this.btnToplanmaAlanlari.Text = "  &Toplanma Alanları";
             this.btnToplanmaAlanlari.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnToplanmaAlanlari.UseVisualStyleBackColor = true;
             this.btnToplanmaAlanlari.Click += new System.EventHandler(this.btnToplanmaAlanlari_Click);
@@ -191,7 +193,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.btnBolgeYonetimi.Name = "btnBolgeYonetimi";
             this.btnBolgeYonetimi.Size = new System.Drawing.Size(200, 40);
             this.btnBolgeYonetimi.TabIndex = 5;
-            this.btnBolgeYonetimi.Text = "  Bölge Yönetimi";
+            this.btnBolgeYonetimi.Text = "  Bölge &Yönetimi";
             this.btnBolgeYonetimi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnBolgeYonetimi.UseVisualStyleBackColor = true;
             this.btnBolgeYonetimi.Click += new System.EventHandler(this.btnBolgeYonetimi_Click);
@@ -205,10 +207,24 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             this.btnUyariYayini.Name = "btnUyariYayini";
             this.btnUyariYayini.Size = new System.Drawing.Size(200, 40);
             this.btnUyariYayini.TabIndex = 6;
-            this.btnUyariYayini.Text = "  Uyarı Yayını";
+            this.btnUyariYayini.Text = "  &Uyarı Yayını";
             this.btnUyariYayini.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnUyariYayini.UseVisualStyleBackColor = true;
             this.btnUyariYayini.Click += new System.EventHandler(this.btnUyariYayini_Click);
+            //
+            // btnYonetimPanosu
+            //
+            this.btnYonetimPanosu.FlatAppearance.BorderSize = 0;
+            this.btnYonetimPanosu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnYonetimPanosu.ForeColor = System.Drawing.Color.White;
+            this.btnYonetimPanosu.Location = new System.Drawing.Point(10, 298);
+            this.btnYonetimPanosu.Name = "btnYonetimPanosu";
+            this.btnYonetimPanosu.Size = new System.Drawing.Size(200, 40);
+            this.btnYonetimPanosu.TabIndex = 7;
+            this.btnYonetimPanosu.Text = "  &Pano ve İstatistik";
+            this.btnYonetimPanosu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnYonetimPanosu.UseVisualStyleBackColor = true;
+            this.btnYonetimPanosu.Click += new System.EventHandler(this.btnYonetimPanosu_Click);
             //
             // pnlIcerik
             //
@@ -332,6 +348,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
         private System.Windows.Forms.Label lblUygulamaAdi;
         private System.Windows.Forms.Panel pnlMenu;
         private System.Windows.Forms.Button btnUyariYayini;
+        private System.Windows.Forms.Button btnYonetimPanosu;
         private System.Windows.Forms.Button btnBolgeYonetimi;
         private System.Windows.Forms.Label lblYonetim;
         private System.Windows.Forms.Button btnToplanmaAlanlari;

@@ -1,0 +1,214 @@
+@model PanoVerisi
+@using System.Globalization
+@{
+    ViewData["Title"] = "Pano ve İstatistik";
+    var tr = new CultureInfo("tr-TR");
+    string Yz(double? d) => d.HasValue ? "%" + d.Value.ToString("0.#", tr) : "—";
+    string Sayi(double? d) => d.HasValue ? d.Value.ToString("0.#", tr) : "—";
+    string[] seviyeRenk = { "#dc3545", "#fd7e14", "#0dcaf0", "#6c757d" }; // Acil, Tehlike, Dikkat, Bilgi
+}
+
+@functions {
+    // Yatay çubuk grafik: her çubuğun yanında sayı da yazılır (renk tek başına bilgi taşımaz).
+    // Çubuk uzunluğu en büyük değere göre ölçeklenir; 0 değerli satırlar da gösterilir (boşluk gizlenmez).
+    void Cubuklar(List<SayimSatiri> satirlar, string baslik, Func<int, string>? renk = null)
+    {
+        int enBuyuk = Math.Max(1, satirlar.Count == 0 ? 1 : satirlar.Max(s => s.Sayi));
+        <div class="kart h-100">
+            <div class="kart-baslik">@baslik</div>
+            @if (satirlar.Count == 0)
+            {
+                <p class="text-muted mb-0">Veri yok.</p>
+            }
+            <ul class="list-unstyled mb-0 cubuk-grafik" aria-label="@baslik">
+                @for (int i = 0; i < satirlar.Count; i++)
+                {
+                    var s = satirlar[i];
+                    double oran = s.Sayi * 100.0 / enBuyuk;
+                    <li>
+                        <span class="cubuk-etiket" title="@s.Etiket">@s.Etiket</span>
+                        <span class="cubuk-zemin">
+                            <span class="cubuk" style="width:@(oran.ToString("0.#", CultureInfo.InvariantCulture))%;@(renk != null ? "background:" + renk(i) : "")"></span>
+                        </span>
+                        <span class="cubuk-sayi">@s.Sayi</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h1 class="h4 mb-1">Yönetim Panosu ve İstatistik</h1>
+        <div class="text-muted small">
+            Dönem: <strong>@Model.DonemAdi</strong>
+            @if (Model.Baslangic.HasValue) { <span>(@Model.Baslangic.Value.ToString("dd.MM.yyyy") – @Model.OlusturmaZamani.ToString("dd.MM.yyyy"))</span> }
+            · Oluşturma: @Model.OlusturmaZamani.ToString("dd.MM.yyyy HH:mm")
+        </div>
+    </div>
+    <form method="get" class="d-flex gap-2 align-items-center" role="search">
+        <label for="gun" class="small text-muted">Dönem</label>
+        <select id="gun" name="gun" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+            @foreach (int g in IstatistikDonemleri.Tumu)
+            {
+                <option value="@g" selected="@(g == Model.DonemGun)">@IstatistikDonemleri.Ad(g)</option>
+            }
+        </select>
+        <noscript><button type="submit" class="btn btn-sm btn-outline-secondary">Göster</button></noscript>
+        <div class="btn-group">
+            <a class="btn btn-sm btn-outline-success" asp-action="Disari" asp-route-gun="@Model.DonemGun" asp-route-tablo="uyarilar">CSV: Uyarı erişimi</a>
+            <a class="btn btn-sm btn-outline-success" asp-action="Disari" asp-route-gun="@Model.DonemGun" asp-route-tablo="bolgeler">CSV: Bölgeler</a>
+        </div>
+    </form>
+</div>
+
+@* ------------------------------------------------------------ Gösterge kartları *@
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="kart gosterge"><div class="gosterge-deger">@Model.DonemUyari</div><div class="gosterge-ad">Dönemde yayınlanan uyarı</div><div class="gosterge-alt">@Model.Genel.YururlukteUyari şu an yayında · @Model.KaldirilanUyari kaldırıldı</div></div></div>
+    <div class="col-6 col-lg-3"><div class="kart gosterge"><div class="gosterge-deger">@Model.ToplamErisim</div><div class="gosterge-ad">Toplam erişim (kişi × uyarı)</div><div class="gosterge-alt">Uyarı başına ortalama @Sayi(Model.OrtalamaErisim) kişi</div></div></div>
+    <div class="col-6 col-lg-3"><div class="kart gosterge"><div class="gosterge-deger">@Model.Genel.AboneKullanici <small class="text-muted fs-6">/ @Model.Genel.VatandasSayisi</small></div><div class="gosterge-ad">Abone vatandaş</div><div class="gosterge-alt">Abone oranı @Yz(Model.AboneOrani) · @Model.Genel.AktifAbonelik aktif abonelik (kişi başı @Sayi(Model.KullaniciBasinaAbonelik))</div></div></div>
+    <div class="col-6 col-lg-3"><div class="kart gosterge"><div class="gosterge-deger">@Yz(Model.EpostaBasariOrani)</div><div class="gosterge-ad">E-posta başarı oranı</div><div class="gosterge-alt">@Model.EpostaBasarili / @Model.EpostaToplam kayıt · @Model.EpostaBasarisiz başarısız</div></div></div>
+</div>
+
+@* ------------------------------------------------------------ Özet metni *@
+<div class="kart mb-3">
+    <div class="kart-baslik">Özet</div>
+    <ul class="mb-2">
+        @foreach (var c in Model.OzetCumleleri) { <li>@c</li> }
+        <li>Yapay zekâ taslakları (dönem): @Model.Genel.AiTaslak üretildi, @Model.Genel.AiGecerli tanesi doğrulamayı geçti (@Yz(Model.AiGecerlilikOrani)).</li>
+    </ul>
+    @if (Model.VeriUyarilari.Count > 0)
+    {
+        <details>
+            <summary class="small text-muted">Veri notları (@Model.VeriUyarilari.Count)</summary>
+            <ul class="small text-muted mb-0 mt-2">
+                @foreach (var n in Model.VeriUyarilari) { <li>@n</li> }
+            </ul>
+        </details>
+    }
+</div>
+
+@* ------------------------------------------------------------ Grafikler *@
+<div class="row g-3 mb-3">
+    <div class="col-lg-6">
+        <div class="kart h-100">
+            <div class="kart-baslik">Yayınlanan uyarı sayısı (@(Model.TrendBirimi == "gün" ? "günlük" : "aylık"))</div>
+            @{ int trendMax = Math.Max(1, Model.Trend.Count == 0 ? 1 : Model.Trend.Max(t => t.Sayi)); }
+            <div class="sutun-grafik" role="img" aria-label="Zamana göre uyarı sayısı: @string.Join(", ", Model.Trend.Where(t => t.Sayi > 0).Select(t => t.Etiket + " " + t.Sayi))">
+                @foreach (var t in Model.Trend)
+                {
+                    <div class="sutun-kutu" title="@t.Etiket: @t.Sayi uyarı">
+                        <span class="sutun-alan">
+                            <span class="sutun-sayi">@(t.Sayi > 0 ? t.Sayi.ToString() : "")</span>
+                            <span class="sutun" style="height:calc((100% - 1rem) * @((t.Sayi / (double)trendMax).ToString("0.###", CultureInfo.InvariantCulture)))"></span>
+                        </span>
+                        <span class="sutun-etiket">@t.Etiket</span>
+                    </div>
+                }
+            </div>
+            <div class="small text-muted mt-1">Uyarı olmayan @(Model.TrendBirimi == "gün" ? "günler" : "aylar") de 0 olarak gösterilir.</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">@{ Cubuklar(Model.SeviyeDagilimi, "Seviyeye göre uyarılar", i => seviyeRenk[i]); }</div>
+    <div class="col-lg-3 col-md-6">@{ Cubuklar(Model.TurDagilimi, "Afet türüne göre uyarılar"); }</div>
+    <div class="col-lg-8">@{ Cubuklar(Model.Bolgeler.Select(b => new SayimSatiri(b.BolgeAdi, b.AktifAbone)).ToList(), "Bölgelere göre aktif abone"); }</div>
+    <div class="col-lg-4">@{ Cubuklar(Model.KanalDagilimi, "Bildirim kanalı tercihi (aktif abonelik)", i => i == 0 ? "#2c3e50" : "#198754"); }</div>
+</div>
+
+@* ------------------------------------------------------------ Uyarı erişim tablosu *@
+<div class="kart mb-3">
+    <div class="kart-baslik">Uyarı başına erişim ("kaç kişiye ulaştı")</div>
+    <p class="small text-muted">
+        <strong>Ulaşılan kişi</strong> = hedef bölgelerde aktif aboneliği olan ve uyarı seviyesi, kendi seçtiği en düşük seviyeye eşit/üstünde olan tekil kişi
+        (uyarıyı panelinde gören kişi). <strong>Filtrelenen</strong> = bölgede abone olduğu hâlde seviye tercihi nedeniyle görmeyen kişi.
+    </p>
+    @if (Model.Uyarilar.Count == 0)
+    {
+        <p class="text-muted mb-0">Bu dönemde uyarı yok.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>No</th><th>Yayın</th><th>Başlık</th><th>Tür</th><th>Seviye</th><th>Durum</th>
+                        <th class="text-end">Bölge</th><th class="text-end">Bölgedeki abone</th><th class="text-end">Ulaşılan</th>
+                        <th class="text-end">Filtrelenen</th><th class="text-end">E-posta (başarılı / toplam)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model.Uyarilar)
+                    {
+                        <tr class="@(u.UlasilanKisi == 0 ? "table-warning" : "")">
+                            <td>@u.UyariId</td>
+                            <td class="text-nowrap">@u.YayinTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@u.Baslik</td>
+                            <td>@u.AfetTuru</td>
+                            <td><span class="badge bg-@UyariSeviyeleri.Renk(u.Seviye)">@u.SeviyeAdi</span></td>
+                            <td>@u.Durum(Model.OlusturmaZamani)</td>
+                            <td class="text-end">@u.BolgeSayisi</td>
+                            <td class="text-end">@u.BolgeAbonesi</td>
+                            <td class="text-end fw-semibold">@u.UlasilanKisi</td>
+                            <td class="text-end">@u.FiltrelenenKisi</td>
+                            <td class="text-end">
+                                @if (u.EpostaToplam == 0) { <span class="text-muted">—</span> }
+                                else
+                                {
+                                    <a asp-controller="Uyari" asp-action="Bildirimler" asp-route-id="@u.UyariId">@u.EpostaBasarili / @u.EpostaToplam</a>
+                                    @if (u.EpostaBasarisiz > 0) { <span class="badge bg-danger ms-1">@u.EpostaBasarisiz hata</span> }
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="fw-semibold">
+                        <td colspan="8">Toplam (@Model.DonemUyari uyarı)</td>
+                        <td class="text-end">@Model.ToplamErisim</td>
+                        <td class="text-end">@Model.Uyarilar.Sum(u => u.FiltrelenenKisi)</td>
+                        <td class="text-end">@Model.EpostaBasarili / @Model.EpostaToplam</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    }
+</div>
+
+@* ------------------------------------------------------------ Bölge tablosu *@
+<div class="kart">
+    <div class="kart-baslik">Bölge istatistikleri</div>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr><th>Bölge</th><th class="text-end">Risk</th><th class="text-end">Aktif abone</th><th class="text-end">Dönemdeki uyarı</th><th class="text-end">Toplanma alanı</th><th class="text-end">Toplam kapasite</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var b in Model.Bolgeler)
+                {
+                    <tr>
+                        <td>@b.BolgeAdi</td>
+                        <td class="text-end">@b.RiskSeviyesi / 5</td>
+                        <td class="text-end @(b.AktifAbone == 0 ? "text-danger" : "")">@b.AktifAbone</td>
+                        <td class="text-end">@b.UyariSayisi</td>
+                        <td class="text-end @(b.AlanSayisi == 0 ? "text-danger" : "")">@b.AlanSayisi</td>
+                        <td class="text-end">@b.ToplamKapasite.ToString("N0", tr)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="fw-semibold">
+                    <td>Toplam (@Model.Bolgeler.Count bölge)</td><td></td>
+                    <td class="text-end">@Model.Bolgeler.Sum(b => b.AktifAbone)</td>
+                    <td class="text-end">@Model.Bolgeler.Sum(b => b.UyariSayisi)</td>
+                    <td class="text-end">@Model.Bolgeler.Sum(b => b.AlanSayisi)</td>
+                    <td class="text-end">@Model.Bolgeler.Sum(b => b.ToplamKapasite).ToString("N0", tr)</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <p class="small text-muted mt-2 mb-0">
+        Not: Bölge tablosundaki "dönemdeki uyarı" bir uyarıyı hedeflediği HER bölgede sayar; bu yüzden toplamı, yayınlanan uyarı sayısından büyük olabilir.
+    </p>
+</div>

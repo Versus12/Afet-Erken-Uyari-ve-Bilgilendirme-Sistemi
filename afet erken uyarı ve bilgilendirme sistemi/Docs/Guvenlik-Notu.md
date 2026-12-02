@@ -21,3 +21,7 @@
 - API anahtarları (Hafta 9) yalnızca ortam değişkeninde tutulur (`AFET_EPOSTA_API_ANAHTARI`); koda, `App.config`'e ve depoya yazılmaz. Anahtar yoksa e-postalar gönderilmez, deneme modunda dosyaya yazılır.
 - Harici servis hataları kullanıcıya sade mesajla gösterilir; e-posta hatası uyarının yayınını engellemez (uyarı uygulama içinde yine görünür).
 - Yapay zekâ (Hafta 10): `ANTHROPIC_API_KEY` yalnızca ortam değişkeninde. Kaynak duyuru istemde etiket içinde veri olarak verilir (istem enjeksiyonuna karşı); AI çıktısı doğrulanır ve hiçbir zaman otomatik yayınlanmaz. İsteme kişisel veri konmaz.
+
+## Hafta 12 eklemesi
+- Pano ve CSV yalnızca yöneticiye açıktır (controller `[Authorize(Policy = "Yonetici")]` + iş katmanı). Dışa aktarılabilecek tablolar sabit bir listedir (`uyarilar`, `bolgeler`); kullanıcı listesi (e-posta adresleri) dışa aktarılamaz.
+- CSV formül enjeksiyonu: `=`, `+`, `-`, `@` ile başlayan metin alanlarının başına `'` eklenir; Excel bu hücreyi formül olarak çalıştırmaz.

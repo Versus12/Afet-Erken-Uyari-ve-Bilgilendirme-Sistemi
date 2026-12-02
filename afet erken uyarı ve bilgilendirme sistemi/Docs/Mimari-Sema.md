@@ -11,6 +11,7 @@ flowchart TD
         M3[FrmBolgeYonetimi]
         M4[FrmHazirlikRehberi]
         M5[FrmToplanmaAlanlari]
+        M6[FrmYonetimPanosu<br/>Hafta 12]
         Y[ArayuzYardimci<br/>hata yönetimi, ızgara]
     end
     subgraph B["İŞ (Business) — kurallar + yetki"]
@@ -21,6 +22,7 @@ flowchart TD
         UM[UyariManager]
         RM[RehberManager]
         TM[ToplanmaAlaniManager]
+        IM[IstatistikManager<br/>+ IstatistikHesap]
     end
     subgraph D["VERİ (Data) — ADO.NET / SQL"]
         VB[VeritabaniBaglanti<br/>App.config: AfetDB]
@@ -58,3 +60,11 @@ flowchart TD
 4. `AbonelikRepository.UyariAliciSayisi()` kaç aboneye ulaşacağını hesaplar, yöneticiye gösterilir.
 5. Vatandaşın `FrmAnaMenu` ekranındaki zamanlayıcı (60 sn) `UyariManager.Uyarilarim()` ile yeni uyarıyı çeker,
    sesli uyarı verir ve uyarıyı seviyesine göre renklendirir.
+
+## Hafta 12 eklemesi: yönetim panosu akışı
+1. `FrmYonetimPanosu` (web: `IstatistikController`) seçilen dönemle `IstatistikManager.Pano(gun)` çağırır.
+2. `IstatistikManager` yönetici yetkisini ve dönemi doğrular, `IstatistikRepository`'den ham sayıları (3 sorgu) alır.
+3. `IstatistikHesap` (veritabanısız, test edilebilir) yüzde, ortalama, dağılım ve trendi hesaplar; `PanoVerisi` döner.
+4. Form yalnızca gösterir (grafik + tablo); CSV, `CsvYazici` ile üretilir.
+
+Tüm modüllerin ve web uç noktalarının listesi: [Teknik-Dokumantasyon.md](Teknik-Dokumantasyon.md).

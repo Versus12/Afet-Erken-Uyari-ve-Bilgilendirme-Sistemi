@@ -11,7 +11,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
     /// <summary>
     /// Ana menü / panel. Tüm modüller buradan açılır (Hafta 8 - uçtan uca entegrasyon).
     /// - Vatandaş: abonelik, uyarılarım (bildirim kutusu), rehber, toplanma alanları
-    /// - Yönetici: ek olarak bölge yönetimi ve uyarı yayını
+    /// - Yönetici: ek olarak bölge yönetimi, uyarı yayını ve yönetim panosu (Hafta 12)
     /// Uygulama içi bildirim: zamanlayıcı her dakika uyarıları yeniler, yeni uyarı gelirse sesli uyarır.
     /// </summary>
     public partial class FrmAnaMenu : Form
@@ -40,12 +40,17 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
             }
 
             lblHosgeldin.Text = "Hoş geldiniz, " + k.KullaniciAdi;
+            Text = "Ana Menü - Afet Erken Uyarı ve Bilgilendirme Sistemi  (v" + Application.ProductVersion.Substring(0, 5) + ")";
+            // Hafta 14 · klavye kullanılabilirliği: F5 = uyarıları yenile, Alt+harf = menü düğmeleri
+            KeyPreview = true;
+            KeyDown += (s, a) => { if (a.KeyCode == Keys.F5) { a.Handled = true; UyarilariYukle(); } };
             lblRol.Text = k.YoneticiMi ? "Rol: Yönetici" : "Rol: Vatandaş";
 
             // Arayüzde rol bazlı menü (asıl yetki kontrolü iş katmanında da yapılır)
             lblYonetim.Visible = k.YoneticiMi;
             btnBolgeYonetimi.Visible = k.YoneticiMi;
             btnUyariYayini.Visible = k.YoneticiMi;
+            btnYonetimPanosu.Visible = k.YoneticiMi;
 
             ArayuzYardimci.IzgaraHazirla(dgvUyarilar);
             ArayuzYardimci.Kolon(dgvUyarilar, "SeviyeAdi", "Seviye", 80);
@@ -174,6 +179,7 @@ namespace afet_erken_uyarı_ve_bilgilendirme_sistemi
         private void btnToplanmaAlanlari_Click(object sender, EventArgs e) { ModulAc(new FrmToplanmaAlanlari()); }
         private void btnBolgeYonetimi_Click(object sender, EventArgs e) { ModulAc(new FrmBolgeYonetimi()); }
         private void btnUyariYayini_Click(object sender, EventArgs e) { ModulAc(new FrmUyariYayini()); }
+        private void btnYonetimPanosu_Click(object sender, EventArgs e) { ModulAc(new FrmYonetimPanosu()); } // Hafta 12
         private void btnYenile_Click(object sender, EventArgs e) { UyarilariYukle(); }
 
         private void btnCikis_Click(object sender, EventArgs e)

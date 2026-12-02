@@ -1,4 +1,4 @@
-# Haftalık İlerleme (Hafta 3 – 8)
+# Haftalık İlerleme (Hafta 3 – 15)
 
 Kaynak: *P14 — Afet Erken Uyarı ve Bilgilendirme Sistemi* ders paketi.
 Teknoloji: C#, .NET Framework 4.7.2, Windows Forms, Microsoft SQL Server, ADO.NET, BCrypt.Net-Next.
@@ -99,9 +99,42 @@ Teknoloji: C#, .NET Framework 4.7.2, Windows Forms, Microsoft SQL Server, ADO.NE
 
 ---
 
-## Sonraki aşama planı (Hafta 12+)
-| Hafta | Plan |
-|---|---|
-| 12 | Yönetim panosu: abonelik/uyarı istatistikleri, grafik, CSV dışa aktarma |
-| 13 | Birim + entegrasyon testleri (MSTest), hata listesi |
-| 14–15 | Dokümantasyon, arayüz iyileştirme, final sürüm `v1.0.0` |
+## Hafta 12 · Raporlama/Bildirim: Yönetim Panosu ve İstatistik ✅
+**Teslim:** Çalışan rapor/pano · dışa aktarma
+
+- [x] **Abonelik/uyarı istatistikleri:** aktif vatandaş, abone kişi ve abone oranı, aktif abonelik ve kişi başı abonelik, kanal tercihi; dönemde yayınlanan / yayında / kaldırılan uyarı; yapay zekâ taslağı geçerlilik oranı.
+- [x] **Erişim ("kaç kişiye ulaştı"):** uyarı başına *bölgedeki abone*, *ulaşılan kişi* (aktif abonelik + `Seviye ≥ MinSeviye`, tekil kişi — panelde uyarıyı gösteren kuralın aynısı) ve *filtrelenen kişi*; e-posta başarılı/başarısız (gerçek `Bildirimler` kayıtları).
+- [x] **Toplulaştırma sorguları** `IstatistikRepository`'de (`COUNT`, `COUNT(DISTINCT)`, alt sorgular, `@bas` dönem parametresi); **metrik hesapları** `IstatistikHesap` / `IstatistikManager.Hesapla`'da (yüzde, ortalama, dağılım, trend).
+- [x] **Grafikler:** zamana göre uyarı (31 günden kısa dönemde günlük, uzunda aylık; boş günler 0), seviye, afet türü, bölgelere göre abone, kanal tercihi. Masaüstünde .NET `Chart` kontrolü (`FrmYonetimPanosu`), web'de kütüphanesiz CSS çubuklar (`/Istatistik`). Eksen 0'dan başlar, her çubukta sayı yazılı.
+- [x] **Dışa aktarma:** uyarı erişim tablosu ve bölge tablosu CSV (`;` ayırıcı, UTF-8 BOM, formül enjeksiyonu koruması).
+- [x] **Yanıltıcı sonuçlara karşı:** payda 0 → "—" (%0 değil); kimseye ulaşmayan uyarı sarı + "Veri notları" nedenini açıklar (ör. seviye tercihi); abonesiz / toplanma alanı olmayan bölgeler kırmızı.
+- [x] Kural tabanlı **özet metni** (her cümle bir metrikten üretilir, sayılarla çelişmez).
+- [x] Yetki: menüde yalnızca yönetici + iş katmanında `YoneticiGerekli()` / `YoneticiOlmali()`.
+
+## Hafta 13 · Test ve Hata Ayıklama ✅
+**Teslim:** Test dosyaları · Test sonuç raporu · Düzeltilen hata listesi → [Test-Raporu.md](Test-Raporu.md)
+
+- [x] `AfetErkenUyari.Tests` (xUnit, .NET 9): 58 birim + 5 veritabanı entegrasyon + 8 HTTP uçtan uca test.
+- [x] `AfetErkenUyari.Masaustu.Tests` (xUnit, .NET Framework 4.7.2): 12 birim test (masaüstü kopyası farklılaşmasın).
+- [x] Sınır ve hata senaryoları: payda 0, boş veritabanı, geçersiz dönem, CSV özel karakterleri, bozuk API/AI yanıtı, yetkisiz erişim, CSRF jetonsuz form.
+- [x] Entegrasyon testleri kendi `tst_` verisini oluşturup siler; gerçek kayıtlara dokunmaz.
+- [x] Sonuç: **83/83 geçti**. Bir hata (masaüstü pano satır renkleri) adım adım ayıklanıp raporlandı; 6 düzeltme listelendi; 4 bilinen sınırlama kayıtlı.
+
+## Hafta 14 · Dokümantasyon, Arayüz İyileştirme ve Dağıtım Hazırlığı ✅
+**Teslim:** Tamamlanmış README · Teknik dokümantasyon · Güncellenmiş arayüz
+
+- [x] Kök **README** baştan yazıldı: gereksinimler, 5 adımda kurulum, ortam değişkenleri tablosu, kullanım, testler, belgeler, sürüm geçmişi.
+- [x] **Teknik dokümantasyon** ([Teknik-Dokumantasyon.md](Teknik-Dokumantasyon.md)): mimari, veri modeli, modüller, pano metrikleri, web uç noktaları (HTTP API), harici servisler, yapılandırma, dağıtım ve olası dağıtım sorunları, sınırlamalar.
+- [x] **Arayüz / erişilebilirlik:** web'de aktif menüde `aria-current`, sürüm numarası koddan (`<Version>`); masaüstünde menü düğmelerinde Alt + harf kısayolları, ana menü ve panoda F5 = yenile, panoda Esc = kapat, pencere başlığında sürüm.
+- [x] **Ortam değişkenleri ve dağıtım:** anahtarlar yalnızca ortam değişkeninde; web bağlantısı `ConnectionStrings__AfetDB` ile de verilebilir; `dotnet publish` ve masaüstü Release kopyalama adımları belgelendi.
+- [x] **Temiz ortamda kurulum doğrulandı:** depo dosyaları boş bir klasöre kopyalandı, README adımlarıyla **yeni bir veritabanı** (`AfetKurulumTesti`) oluşturuldu, tüm çözüm Release derlendi (0 hata), 71 + 12 test bu veritabanında geçti, web sitesi açılıp örnek `yonetici` hesabıyla 9 sayfa (pano dahil) 200 döndü. Test veritabanı sonra silindi.
+- [x] Gizli anahtar depoda yok (`git grep` ile kontrol edildi).
+
+## Hafta 15 · Final Entegrasyon ve Savunma Hazırlığı ✅
+**Teslim:** Final sürüm (etiketli) · Final teknik dokümantasyonu · Sunum ve demo → [Final-Demo-ve-Sunum.md](Final-Demo-ve-Sunum.md)
+
+- [x] Tüm modüller iki istemcide entegre: yönetici masaüstünden yayınlar → vatandaş web'de görür → pano iki istemcide aynı sayıları gösterir.
+- [x] Uçtan uca senaryo doğrulandı (entegrasyon testi `SeviyeTercihi_UyariErisiminiVePanoyuDogruEtkiler`: abonelik → yayın → panel → pano → abonelik durdurma).
+- [x] Sürüm **1.0.0** (masaüstü `AssemblyVersion`, web `<Version>`, alt bilgi ve pencere başlığı).
+- [x] 14 adımlı demo senaryosu, 10 slaytlık sunum taslağı ve jüri sorularına hazırlık notları.
+- [ ] Git etiketi `v1.0.0` — commit ve etiketi öğrenci atar (komutlar Final-Demo-ve-Sunum.md §E).

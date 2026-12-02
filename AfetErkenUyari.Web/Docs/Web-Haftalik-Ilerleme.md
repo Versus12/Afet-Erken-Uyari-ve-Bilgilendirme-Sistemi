@@ -1,4 +1,4 @@
-# Web Sitesi — Haftalık İlerleme (Hafta 3 – 11)
+# Web Sitesi — Haftalık İlerleme (Hafta 3 – 15)
 
 Kaynak: *P14 — Afet Erken Uyarı ve Bilgilendirme Sistemi* ders paketi. Hafta 12 ve sonrası bu sürümün kapsamı dışındadır.
 
@@ -67,6 +67,20 @@ Kaynak: *P14 — Afet Erken Uyarı ve Bilgilendirme Sistemi* ders paketi. Hafta 
 - [x] `KonumHesap` (Haversine) ve `ToplanmaAlaniManager.EnYakinlar`; koordinat zorunlu ve bölgeye en fazla 50 km kuralı, 10 km uyarısı
 - [x] Harita verisi sayfaya JSON olarak gömülür; açılır pencere metinleri `textContent` ile eklenir (XSS'e karşı)
 - [x] HTTP testleri 14/14 + tarayıcıda harita ve tıklama
+
+## Hafta 12 · Yönetim Panosu ve İstatistik ✅
+- `IstatistikController` (`/Istatistik?gun=`, `/Istatistik/Disari?tablo=`), `IstatistikManager`, `IstatistikHesap`, `CsvYazici`, `IstatistikRepository`.
+- Gösterge kartları, kural tabanlı özet + veri notları, 5 grafik (kütüphanesiz CSS; her çubukta sayı), uyarı erişim ve bölge tabloları, iki CSV.
+- Menü: *Yönetim Paneli → Pano ve İstatistik*.
+
+## Hafta 13 · Test ve Hata Ayıklama ✅
+- `AfetErkenUyari.Tests`: 71 test (birim, veritabanı entegrasyonu, `WebApplicationFactory` ile HTTP uçtan uca: giriş, CSRF, rol, pano, CSV). Rapor: `../afet erken uyarı ve bilgilendirme sistemi/Docs/Test-Raporu.md`.
+
+## Hafta 14 · Dokümantasyon ve Arayüz ✅
+- README güncellendi; aktif menüde `aria-current`; sürüm alt bilgide koddan okunuyor. Temiz klasör + yeni veritabanıyla kurulum doğrulandı.
+
+## Hafta 15 · Final ✅
+- Sürüm `1.0.0`. Demo ve sunum: `../afet erken uyarı ve bilgilendirme sistemi/Docs/Final-Demo-ve-Sunum.md`.
 
 ### Vize öncesi tarayıcıda denenen senaryolar (hepsi beklendiği gibi)
 | Senaryo | Sonuç |

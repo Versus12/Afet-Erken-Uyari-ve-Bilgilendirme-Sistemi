@@ -71,7 +71,7 @@ builder.Services.AddHttpClient("eposta", c => c.Timeout = TimeSpan.FromSeconds(1
 builder.Services.AddHttpClient("harita", c =>
 {
     c.Timeout = TimeSpan.FromSeconds(10);
-    c.DefaultRequestHeaders.UserAgent.ParseAdd("AfetErkenUyari-P14/0.9 (ogrenci projesi)");
+    c.DefaultRequestHeaders.UserAgent.ParseAdd("AfetErkenUyari-P14/1.0 (ogrenci projesi)");
     c.DefaultRequestHeaders.AcceptLanguage.ParseAdd("tr");
 });
 // API anahtarı ortam değişkeninde (AFET_EPOSTA_API_ANAHTARI) varsa gerçek gönderim, yoksa deneme modu.
@@ -85,6 +85,10 @@ builder.Services.AddScoped<HaritaServisi>();
 builder.Services.AddSingleton(sp => new YapayZekaSecimi(ClaudeIstemcisi.Olustur(sp.GetRequiredService<IConfiguration>())));
 builder.Services.AddScoped<YapayZekaRepository>();
 builder.Services.AddScoped<SadeUyariManager>();
+
+// ---------------------------------------------------------------- Hafta 12: yönetim panosu ve istatistik
+builder.Services.AddScoped<IstatistikRepository>();
+builder.Services.AddScoped<IstatistikManager>();
 
 var app = builder.Build();
 
@@ -106,3 +110,6 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.Run();
+
+/// <summary>Entegrasyon testlerinin (WebApplicationFactory) uygulamaya erişebilmesi için (Hafta 13).</summary>
+public partial class Program { }

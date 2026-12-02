@@ -23,6 +23,12 @@
 | | 11 | | Haversine formülü ve en yakın alan sıralaması | `KonumHesap`, `ToplanmaAlaniManager.EnYakinlar` | |
 | | 11 | | Leaflet + OpenStreetMap harita sayfası, WebView2 ile masaüstüne gömme | `HaritaSayfasi`, `FrmToplanmaHaritasi`, `Harita.cshtml` | |
 | | 10 | | AI yokken çalışan kural tabanlı özetleyici | `KuralTabanliOzetleyici` (kurum adındaki "Acil" kelimesi hatası testte bulunup düzeltildi) | |
+| | 12 | | Pano metrikleri ve "erişim" tanımı, toplulaştırma sorguları, görselleştirme seçenekleri | `IstatistikRepository`, `IstatistikHesap`, `FrmYonetimPanosu`, `Istatistik/Index.cshtml` | |
+| | 12 | | CSV dışa aktarma (Excel uyumu, formül enjeksiyonu) | `CsvYazici` | |
+| | 13 | | Test senaryoları ve sınır durumu önerileri, `WebApplicationFactory` ile HTTP testleri | `AfetErkenUyari.Tests`, `AfetErkenUyari.Masaustu.Tests` | |
+| | 13 | | Gizli sekmede kaybolan satır renginin ayıklanması | `RowPrePaint` düzeltmesi (Test-Raporu §4) | |
+| | 14 | | README ve teknik dokümantasyon taslağı | `README.md`, `Teknik-Dokumantasyon.md` | |
+| | 15 | | Demo senaryosu, sunum taslağı, olası jüri soruları | `Final-Demo-ve-Sunum.md` | |
 
 ## Sözlüde açıklamaya hazırlanılacak AI kaynaklı parçalar
 1. `UyariRepository.Ekle` — `SqlTransaction`, `Commit`/`Rollback`, `SCOPE_IDENTITY()`.
@@ -38,6 +44,10 @@
 11. `SadeUyariManager.TaslakUret` — AI → doğrulama → kural tabanlı yedek → günlük akışı (Hafta 10).
 12. `KonumHesap.MesafeKm` — Haversine formülünün her satırı (radyan dönüşümü, a, atan2) (Hafta 11).
 13. `ToplanmaAlaniManager.Kaydet` — koordinat zorunluluğu ve 50 km kuralı (Hafta 11).
+14. `IstatistikRepository.UyariErisimleri` — alt sorgular, `COUNT(DISTINCT)`, `@bas IS NULL OR ...` ile isteğe bağlı dönem (Hafta 12).
+15. `IstatistikHesap.Trend` — günlük/aylık seçimi, boş günleri 0 ile doldurma (Hafta 12).
+16. `CsvYazici.Alan` — tırnaklama kuralı ve formül enjeksiyonu (Hafta 12).
+17. `TestOrtami` — `WebApplicationFactory`, test verisini oluşturma/silme sırası (yabancı anahtarlar) (Hafta 13).
 
 > Hafta 10'un uygulama içindeki AI günlüğü (istem + ham çıktı + doğrulama) `YapayZekaKayitlari` tablosunda tutulur ve
 > masaüstünde *Uyarı Yayını → Yapay Zekâ Günlüğü*, web'de `/Uyari/YapayZekaGunlugu` sayfasından okunur.

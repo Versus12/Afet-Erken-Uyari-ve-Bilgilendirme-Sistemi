@@ -48,6 +48,7 @@
     <Reference Include="System.Numerics" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
   </ItemGroup>
@@ -62,6 +63,7 @@
     <Compile Include="Entities\Sabitler.cs" />
     <Compile Include="Entities\ToplanmaAlani.cs" />
     <Compile Include="Entities\uyari.cs" />
+    <Compile Include="Entities\Istatistik.cs" />
     <!-- Data: veritabanı erişimi -->
     <Compile Include="Data\AbonelikRepository.cs" />
     <Compile Include="Data\BildirimRepository.cs" />
@@ -72,6 +74,7 @@
     <Compile Include="Data\ToplanmaAlaniRepository.cs" />
     <Compile Include="Data\UyariRepository.cs" />
     <Compile Include="Data\VeritabaniBaglanti.cs" />
+    <Compile Include="Data\IstatistikRepository.cs" />
     <!-- Business: iş kuralları ve yetki -->
     <Compile Include="Business\AbonelikManager.cs" />
     <Compile Include="Business\BildirimManager.cs" />
@@ -88,8 +91,12 @@
     <Compile Include="Business\RehberManager.cs" />
     <Compile Include="Business\ToplanmaAlaniManager.cs" />
     <Compile Include="Business\UyariManager.cs" />
+    <Compile Include="Business\IstatistikManager.cs" />
     <!-- Presentation: Windows Forms ekranları -->
     <Compile Include="ArayuzYardimci.cs" />
+    <Compile Include="FrmYonetimPanosu.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FrmToplanmaHaritasi.cs">
       <SubType>Form</SubType>
     </Compile>
