@@ -73,5 +73,5 @@ tanımlı değilse e-postalar `%LOCALAPPDATA%\AfetErkenUyari\GidenEpostalar` kla
 ```powershell
 dotnet test AfetErkenUyari.Tests
 ```
-71 test: birim (metrikler, CSV, şifre, AI çıktı doğrulama, Haversine), veritabanı entegrasyonu ve HTTP uçtan uca
+89 test: birim (metrikler, CSV, şifre, e-posta API hata kodları, AI çıktı doğrulama, Haversine), veritabanı entegrasyonu ve kısıtları ve HTTP uçtan uca
 (giriş, CSRF, rol, pano, CSV). Site açıkken çalıştırmayın (exe kilitlenir). Ayrıntı: kökteki README.

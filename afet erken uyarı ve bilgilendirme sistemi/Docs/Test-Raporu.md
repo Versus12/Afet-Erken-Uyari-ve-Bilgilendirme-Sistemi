@@ -1,6 +1,6 @@
 # Test Sonuç Raporu ve Hata Listesi (Hafta 13)
 
-Tarih: 02.12.2026 · Sürüm: v1.0.0 adayı · Ortam: Windows 11, SQL Server Express (`HELIN\SQLEXPRESS`), .NET 9 SDK, .NET Framework 4.7.2
+Tarih: 02.12.2026, güncelleme 16.12.2026 (AI günlüğü doğrulaması için 18 test eklendi) · Sürüm: v1.0.0 · Ortam: Windows 11, SQL Server Express (`HELIN\SQLEXPRESS`), .NET 9 SDK, .NET Framework 4.7.2
 
 ## 1. Test projeleri
 
@@ -14,8 +14,10 @@ Klasör yapısı:
 AfetErkenUyari.Tests/
 ├── Birim/IstatistikHesapTestleri.cs        Hafta 12 metrikleri, trend, CSV (26 test)
 ├── Birim/IsKuraliTestleri.cs               Şifre, giriş kilidi, doğrulama, harita API yanıtı, AI çıktı doğrulama, Haversine (32 test)
+├── Birim/HariciApiTestleri.cs              Brevo e-posta API hata kodları (sahte HTTP), hız sınırı, istem tasarımı (9 test)
 ├── Entegrasyon/TestOrtami.cs               Ortak test ortamı: kendi test verisini kurar ve siler
 ├── Entegrasyon/VeritabaniEntegrasyonTestleri.cs   Abonelik → yayın → erişim → pano akışı (5 test)
+├── Entegrasyon/VeritabaniKisitTestleri.cs  CHECK/UNIQUE/FK kısıtları, transaction geri alma, abonelik sahipliği (9 test)
 └── Entegrasyon/WebUctanUcaTestleri.cs      Giriş, yetki, CSRF, pano ve CSV indirme (8 test)
 AfetErkenUyari.Masaustu.Tests/
 └── MasaustuIsKuraliTestleri.cs             Masaüstü iş kuralları (12 test)
@@ -38,14 +40,16 @@ dotnet test AfetErkenUyari.Masaustu.Tests\bin\Debug\net472\AfetErkenUyari.Masaus
 |---|---|---|---|---|
 | `IstatistikHesapTestleri` | Birim | 26 | 26 | 0 |
 | `IsKuraliTestleri` | Birim | 32 | 32 | 0 |
+| `HariciApiTestleri` | Birim | 9 | 9 | 0 |
 | `VeritabaniEntegrasyonTestleri` | Entegrasyon | 5 | 5 | 0 |
+| `VeritabaniKisitTestleri` | Entegrasyon | 9 | 9 | 0 |
 | `WebUctanUcaTestleri` | Uçtan uca (HTTP) | 8 | 8 | 0 |
 | `MasaustuIsKuraliTestleri` | Birim (masaüstü) | 12 | 12 | 0 |
-| **Toplam** | | **83** | **83** | **0** |
+| **Toplam** | | **101** | **101** | **0** |
 
 Çıktı (özet):
 ```
-Başarılı!  - Başarısız: 0, Başarılı: 71, Atlanan: 0, Toplam: 71, Süre: 4 s - AfetErkenUyari.Tests.dll (net9.0)
+Başarılı!  - Başarısız: 0, Başarılı: 89, Atlanan: 0, Toplam: 89, Süre: 8 s - AfetErkenUyari.Tests.dll (net9.0)
 Başarılı!  - Başarısız: 0, Başarılı: 12, Atlanan: 0, Toplam: 12, Süre: 519 ms - AfetErkenUyari.Masaustu.Tests.dll (net472)
 ```
 Testlerden sonra veritabanında test kaydı kalmadığı kontrol edildi (`tst_%` kullanıcı: 0, `TestIl` bölgesi: 0, test uyarısı: 0).

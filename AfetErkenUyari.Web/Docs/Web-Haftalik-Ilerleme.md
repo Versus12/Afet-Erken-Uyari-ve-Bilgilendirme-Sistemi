@@ -74,7 +74,7 @@ Kaynak: *P14 — Afet Erken Uyarı ve Bilgilendirme Sistemi* ders paketi. Hafta 
 - Menü: *Yönetim Paneli → Pano ve İstatistik*.
 
 ## Hafta 13 · Test ve Hata Ayıklama ✅
-- `AfetErkenUyari.Tests`: 71 test (birim, veritabanı entegrasyonu, `WebApplicationFactory` ile HTTP uçtan uca: giriş, CSRF, rol, pano, CSV). Rapor: `../afet erken uyarı ve bilgilendirme sistemi/Docs/Test-Raporu.md`.
+- `AfetErkenUyari.Tests`: 89 test (birim, veritabanı entegrasyonu, `WebApplicationFactory` ile HTTP uçtan uca: giriş, CSRF, rol, pano, CSV). Rapor: `../afet erken uyarı ve bilgilendirme sistemi/Docs/Test-Raporu.md`.
 
 ## Hafta 14 · Dokümantasyon ve Arayüz ✅
 - README güncellendi; aktif menüde `aria-current`; sürüm alt bilgide koddan okunuyor. Temiz klasör + yeni veritabanıyla kurulum doğrulandı.

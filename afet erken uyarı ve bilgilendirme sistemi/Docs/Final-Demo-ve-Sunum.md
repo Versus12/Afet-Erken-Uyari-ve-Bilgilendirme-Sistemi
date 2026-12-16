@@ -5,7 +5,7 @@ Bu belge bir **taslaktır**; anlatımı kendi cümlelerinizle yapın ve demoyu e
 
 ## A. Demo öncesi hazırlık (prova listesi)
 - [ ] SQL Server çalışıyor; masaüstü uygulaması ve web sitesi (`dotnet run --project AfetErkenUyari.Web`) açılıyor.
-- [ ] `dotnet test AfetErkenUyari.Tests` → 71/71 yeşil (ekranda gösterilecekse önceden çalıştırın, ~5 sn).
+- [ ] `dotnet test AfetErkenUyari.Tests` → 89/89 yeşil (ekranda gösterilecekse önceden çalıştırın, ~5 sn).
 - [ ] Yönetici ve iki vatandaş hesabının şifresi elinizde (şifre dosyasından; ekrana yansıtmayın).
 - [ ] Demo için örnek kurum duyurusu panoda hazır (aşağıda).
 - [ ] İnternet yoksa: harita karoları görünmez ama en yakın alan listesi çalışır; AI anahtarı yoksa kural tabanlı taslak çalışır — bunu söyleyin, saklamayın.
@@ -29,11 +29,11 @@ Bu belge bir **taslaktır**; anlatımı kendi cümlelerinizle yapın ve demoyu e
 | 10 | Masaüstü | *Pano ve İstatistik* → "Son 7 gün": Dikkat uyarısında **Ulaşılan 0, Filtrelenen 1**; Acil'de **Ulaşılan 1**. Veri notunu oku. Grafikler. | Erişim ölçümü, metrikler | 12 |
 | 11 | Masaüstü | *CSV: Uyarı erişimi* → kaydet → Excel'de aç (Türkçe karakterler doğru). | Dışa aktarma | 12 |
 | 12 | Web | Aynı panoyu `/Istatistik` sayfasında göster: iki istemci aynı veriyi gösteriyor. | Ortak veritabanı | 12 |
-| 13 | Terminal | `dotnet test AfetErkenUyari.Tests` → 71 yeşil (önceden alınmış çıktı da olur). | Testler | 13 |
+| 13 | Terminal | `dotnet test AfetErkenUyari.Tests` → 89 yeşil (önceden alınmış çıktı da olur). | Testler | 13 |
 | 14 | Masaüstü | Demo uyarılarını *Yayından kaldır*. | Yaşam döngüsü | 7 |
 
 **Kapanış:** "Bölge/abonelik, uyarı yayını, hazırlık rehberi, toplanma alanı haritası, bildirim ve yönetim paneli —
-PDF'teki altı modülün hepsi masaüstü ve web'de uçtan uca çalışıyor; 83 otomatik test geçiyor; sürüm `v1.0.0`."
+PDF'teki altı modülün hepsi masaüstü ve web'de uçtan uca çalışıyor; 101 otomatik test geçiyor; sürüm `v1.0.0`."
 
 ## C. Sunum taslağı (10 slayt)
 
@@ -47,7 +47,7 @@ PDF'teki altı modülün hepsi masaüstü ve web'de uçtan uca çalışıyor; 83
 | 6 | Yapay zekâ | Duyuru → Claude → JSON → doğrulama (uydurma sayı, bölge adı, uzunluk) → kural tabanlı yedek → insan onayı → günlük |
 | 7 | Harita ve bildirim | Haversine ile en yakın alan, Leaflet + OSM; e-posta kuyruğu, 3 deneme, hız sınırı |
 | 8 | Yönetim panosu | "Kaç kişiye ulaştı?" tanımı; payda 0 → "—"; boş günler 0; CSV |
-| 9 | Test ve kalite | 83 test (birim + entegrasyon + uçtan uca); ayıklanan hata örneği; bilinen sınırlamalar |
+| 9 | Test ve kalite | 101 test (birim + entegrasyon + uçtan uca); ayıklanan hata örneği; bilinen sınırlamalar |
 | 10 | Değerlendirme | Artı/eksiler, ölçeklendirme, yeniden yapsam (aşağıda) |
 
 ## D. Olası jüri soruları için hazırlık notları

@@ -113,7 +113,7 @@ Adım adım senaryo: [Final demo senaryosu](afet%20erken%20uyar%C4%B1%20ve%20bil
 
 ## Testler
 ```powershell
-dotnet test AfetErkenUyari.Tests            # 71 test: birim + veritabanı entegrasyonu + HTTP uçtan uca
+dotnet test AfetErkenUyari.Tests            # 89 test: birim + veritabanı entegrasyonu + HTTP uçtan uca
 msbuild AfetErkenUyari.Masaustu.Tests -restore -p:Configuration=Debug
 dotnet test AfetErkenUyari.Masaustu.Tests\bin\Debug\net472\AfetErkenUyari.Masaustu.Tests.dll   # 12 test
 ```

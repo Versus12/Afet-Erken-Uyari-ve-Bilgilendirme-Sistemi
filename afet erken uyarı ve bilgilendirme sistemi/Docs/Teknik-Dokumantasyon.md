@@ -11,7 +11,7 @@ Kurulum adımları için kökteki [README](../../README.md); test sonuçları i�
 | Teknoloji | Windows Forms, .NET Framework 4.7.2, C# (dil sürümü `latest`) | ASP.NET Core MVC, .NET 9, Razor + Bootstrap 5 |
 | Klasör | `afet erken uyarı ve bilgilendirme sistemi/` | `AfetErkenUyari.Web/` |
 | Oturum | Bellek içi `Oturum` sınıfı, 30 dk hareketsizlikte düşer | Şifreli, HttpOnly kimlik çerezi, 30 dk kayan süre |
-| Testler | `AfetErkenUyari.Masaustu.Tests` (12) | `AfetErkenUyari.Tests` (71) |
+| Testler | `AfetErkenUyari.Masaustu.Tests` (12) | `AfetErkenUyari.Tests` (89) |
 
 İki istemci **aynı SQL Server veritabanını** (`AfetBilgilendirme`) kullanır: yönetici web'den uyarı yayınlarsa
 masaüstündeki vatandaş da görür. İş kuralları iki projede ayrı ayrı yazılmıştır (ortak kütüphane yok; bkz. §9).

@@ -114,11 +114,11 @@ Teknoloji: C#, .NET Framework 4.7.2, Windows Forms, Microsoft SQL Server, ADO.NE
 ## Hafta 13 · Test ve Hata Ayıklama ✅
 **Teslim:** Test dosyaları · Test sonuç raporu · Düzeltilen hata listesi → [Test-Raporu.md](Test-Raporu.md)
 
-- [x] `AfetErkenUyari.Tests` (xUnit, .NET 9): 58 birim + 5 veritabanı entegrasyon + 8 HTTP uçtan uca test.
+- [x] `AfetErkenUyari.Tests` (xUnit, .NET 9): 67 birim + 14 veritabanı entegrasyon + 8 HTTP uçtan uca test (16.12.2026'da AI günlüğü doğrulaması için 18 test eklendi).
 - [x] `AfetErkenUyari.Masaustu.Tests` (xUnit, .NET Framework 4.7.2): 12 birim test (masaüstü kopyası farklılaşmasın).
 - [x] Sınır ve hata senaryoları: payda 0, boş veritabanı, geçersiz dönem, CSV özel karakterleri, bozuk API/AI yanıtı, yetkisiz erişim, CSRF jetonsuz form.
 - [x] Entegrasyon testleri kendi `tst_` verisini oluşturup siler; gerçek kayıtlara dokunmaz.
-- [x] Sonuç: **83/83 geçti**. Bir hata (masaüstü pano satır renkleri) adım adım ayıklanıp raporlandı; 6 düzeltme listelendi; 4 bilinen sınırlama kayıtlı.
+- [x] Sonuç: **101/101 geçti**. Bir hata (masaüstü pano satır renkleri) adım adım ayıklanıp raporlandı; 6 düzeltme listelendi; 4 bilinen sınırlama kayıtlı.
 
 ## Hafta 14 · Dokümantasyon, Arayüz İyileştirme ve Dağıtım Hazırlığı ✅
 **Teslim:** Tamamlanmış README · Teknik dokümantasyon · Güncellenmiş arayüz
